@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Planning Committee • GOSPLAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── STATE PLANNING COMMITTEE TOKENS ── */
+:root {
+  --red:#9C1A1A;
+  --red-dark:#6D0F0F;
+  --red-dim:#4A0A0A;
+  --gold:#C49A1F;
+  --gold-dim:#8B6B1F;
+  --black:#0F0F0F;
+  --surface:#1E1E1E;
+  --panel:#2A2A2A;
+  --border:#3A3A3A;
+  --border-light:#4A4A4A;
+  --text:#E8E8E8;
+  --text-dim:#B0B0B0;
+  --text-muted:#808080;
+  --text-dark:#505050;
+  --success:#2A7A4F;
+  --success-dim:#1E5A3A;
+  --warning:#C49A1F;
+  --warning-dim:#8B6B1F;
+  --danger:#9C1A1A;
+  --danger-dim:#6D0F0F;
+  
+  --font-display:'Roboto Condensed', sans-serif;
+  --font-body:'Roboto', sans-serif;
+  --font-mono:'Roboto Mono', monospace;
+  
+  --header-height: 56px;
+  --sidebar-width: 260px;
+  --border-width: 1px;
+  --spacing-unit: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  min-height: 100vh;
+}
+
+/* ── UTILITY ── */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-4 { gap: 4px; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.p-16 { padding: 16px; }
+.p-24 { padding: 24px; }
+.w-full { width: 100%; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-mono { font-family: var(--font-mono); }
+.text-sm { font-size: 11px; }
+.text-lg { font-size: 16px; }
+.text-xl { font-size: 20px; }
+.text-2xl { font-size: 24px; }
+.text-red { color: var(--red); }
+.text-gold { color: var(--gold); }
+.text-dim { color: var(--text-dim); }
+.text-muted { color: var(--text-muted); }
+.bg-surface { background: var(--surface); }
+.bg-panel { background: var(--panel); }
+
+.hidden { display: none !important; }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--border); border: 1px solid var(--border-light); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ── LAYOUT ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  height: var(--header-height);
+  background: var(--black);
+  border-bottom: var(--border-width) solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 24px;
+  border-right: var(--border-width) solid var(--border);
+  height: 100%;
+  cursor: pointer;
+}
+
+.header-emblem {
+  width: 32px;
+  height: 32px;
+  background: var(--red);
+  mask: linear-gradient(45deg, transparent 30%, var(--gold) 30%);
+  -webkit-mask: linear-gradient(45deg, transparent 30%, var(--gold) 30%);
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.header-title span {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: 24px;
+}
+
+.header-nav-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.header-nav-item:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.header-nav-item.active {
+  color: var(--text);
+  border-bottom-color: var(--red);
+}
+
+.header-cycle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 16px;
+  border-left: var(--border-width) solid var(--border);
+  height: 100%;
+}
+
+.cycle-indicator {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.cycle-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+}
+
+.card-header {
+  padding: 12px 16px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+/* ── STAT CARDS ── */
+.stat-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  padding: 16px;
+  position: relative;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--red);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.stat-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  border: var(--border-width) solid transparent;
+}
+
+.badge-red {
+  background: rgba(156, 26, 26, 0.15);
+  color: #C44A4A;
+  border-color: rgba(156, 26, 26, 0.3);
+}
+
+.badge-gold {
+  background: rgba(196, 154, 31, 0.15);
+  color: var(--gold);
+  border-color: rgba(196, 154, 31, 0.3);
+}
+
+.badge-green {
+  background: rgba(42, 122, 79, 0.15);
+  color: #6BBF8C;
+  border-color: rgba(42, 122, 79, 0.3);
+}
+
+.badge-dim {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+/* ── FORMS ── */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: var(--black);
+  border: var(--border-width) solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.1s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--red);
+}
+
+.form-input::placeholder {
+  color: var(--text-dark);
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0L5 6L10 0' fill='%23808080'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 28px;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  border: var(--border-width) solid transparent;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--text);
+  border-color: var(--red-dark);
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+.btn-outline:hover {
+  border-color: var(--red);
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-dim);
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-gold {
+  background: var(--gold-dim);
+  color: var(--black);
+  border-color: var(--gold);
+  font-weight: 500;
+}
+
+.btn-gold:hover {
+  background: var(--gold);
+}
+
+/* ── TABLES ── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-bottom: var(--border-width) solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px 12px;
+  border-bottom: var(--border-width) solid var(--border);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table tr.mine td {
+  background: rgba(156, 26, 26, 0.05);
+}
+
+/* ── PROGRESS ── */
+.progress {
+  height: 4px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--red);
+  transition: width 0.2s ease;
+}
+
+.progress-fill.success { background: var(--success); }
+.progress-fill.warning { background: var(--warning); }
+.progress-fill.danger { background: var(--danger); }
+
+/* ── ALERTS ── */
+.alert {
+  padding: 10px 14px;
+  border: var(--border-width) solid;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-success {
+  background: rgba(42, 122, 79, 0.1);
+  border-color: var(--success-dim);
+  color: #6BBF8C;
+}
+
+.alert-warning {
+  background: rgba(196, 154, 31, 0.1);
+  border-color: var(--warning-dim);
+  color: var(--gold);
+}
+
+.alert-danger {
+  background: rgba(156, 26, 26, 0.1);
+  border-color: var(--danger-dim);
+  color: #C44A4A;
+}
+
+/* ── TOAST ── */
+.toast-container {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.toast {
+  background: var(--panel);
+  border: var(--border-width) solid var(--border);
+  border-left: 3px solid var(--red);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  min-width: 240px;
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--panel);
+  border: var(--border-width) solid var(--border);
+  width: 520px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.modal-body { padding: 20px; }
+
+/* ── LOGIN PAGE ── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--black);
+  position: relative;
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.2;
+}
+
+.login-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-panel {
+  flex: 1;
+  max-width: 440px;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  padding: 40px;
+}
+
+.login-emblem {
+  width: 48px;
+  height: 48px;
+  background: var(--red);
+  margin-bottom: 24px;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.login-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.login-info {
+  flex: 1;
+  padding: 40px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+  border-left: var(--border-width) solid var(--border);
+  margin-left: 40px;
+}
+
+.login-info strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.login-quote {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: var(--border-width) solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ── ENTRY PAGE LAYOUT ── */
+.entry-layout {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.entry-sidebar {
+  width: var(--sidebar-width);
+  background: var(--surface);
+  border-right: var(--border-width) solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+}
+
+.entry-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* ── FACTORY CARD ── */
+.factory-card {
+  background: var(--panel);
+  border: var(--border-width) solid var(--border);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.factory-id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.factory-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.factory-region {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── SIDEBAR NAV ── */
+.sidebar-nav {
+  margin-top: 16px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  border: var(--border-width) solid transparent;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+
+.sidebar-nav-item:hover {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.sidebar-nav-item.current {
+  background: rgba(156, 26, 26, 0.1);
+  border-color: var(--red-dim);
+  color: var(--text);
+}
+
+/* ── STATUS BOX ── */
+.status-box {
+  background: var(--panel);
+  border: var(--border-width) solid var(--border);
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: var(--border-width) solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.status-row:last-child { border-bottom: none; }
+
+.status-row .label { color: var(--text-muted); }
+
+/* ── BALANCE SHEET ── */
+.balance-sheet {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  margin-bottom: 24px;
+}
+
+.balance-header {
+  padding: 12px 16px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--panel);
+}
+
+.balance-header h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.balance-item {
+  padding: 14px 16px;
+  border-right: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.balance-item:nth-child(3n) { border-right: none; }
+
+.balance-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.balance-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.balance-unit {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.balance-gap {
+  font-size: 10px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.balance-gap.critical { color: var(--danger); }
+.balance-gap.warning { color: var(--warning); }
+.balance-gap.good { color: var(--success); }
+
+/* ── LEONTIEF MATRIX ── */
+.matrix-container {
+  overflow-x: auto;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  margin: 24px 0;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  min-width: 800px;
+}
+
+.matrix-table th {
+  background: var(--panel);
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--text-muted);
+  border-bottom: var(--border-width) solid var(--border);
+  text-align: center;
+}
+
+.matrix-table td {
+  padding: 6px 8px;
+  border: var(--border-width) solid var(--border);
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.matrix-table td:first-child {
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+  position: sticky;
+  left: 0;
+}
+
+/* ── DASHBOARD KPI ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  padding: 16px;
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.kpi-number {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 4px 0;
+}
+
+.kpi-trend {
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+
+/* ── BID PAGE ── */
+.bid-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.bid-main {
+  padding: 24px;
+  border-right: var(--border-width) solid var(--border);
+  overflow-y: auto;
+}
+
+.bid-sidebar {
+  padding: 20px;
+  background: var(--surface);
+  overflow-y: auto;
+}
+
+.phase-tabs {
+  display: flex;
+  height: 48px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.phase-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-right: var(--border-width) solid var(--border);
+  cursor: pointer;
+  position: relative;
+}
+
+.phase-tab:hover { background: rgba(255, 255, 255, 0.02); }
+.phase-tab.active { color: var(--text); background: var(--panel); }
+.phase-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+}
+.phase-tab.locked { opacity: 0.4; cursor: not-allowed; }
+.phase-number {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  font-size: 10px;
+}
+.phase-tab.active .phase-number { background: var(--red); }
+.phase-tab.done .phase-number { background: var(--success); }
+
+/* ── BID CARD ── */
+.bid-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  margin-bottom: 12px;
+}
+
+.bid-card-header {
+  padding: 10px 14px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--panel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bid-card-body {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+/* ── BOTTLENECK ALERT ── */
+.bottleneck-alert {
+  padding: 10px 14px;
+  background: rgba(156, 26, 26, 0.1);
+  border: var(--border-width) solid var(--danger-dim);
+  color: #C44A4A;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- LOGIN PAGE -->
+<div id="page-login" class="login-page" style="display: flex;">
+  <div class="login-bg"></div>
+  <div class="login-container">
+    <div class="login-panel">
+      <div class="login-emblem"></div>
+      <div class="login-title">GOSPLAN</div>
+      <div class="login-subtitle">State Planning Committee</div>
+      
+      <div class="form-group">
+        <div class="form-label">Authorization Level</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div class="btn role-btn active" id="role-factory" onclick="selectRole('factory')">Production Unit</div>
+          <div class="btn role-btn" id="role-planner" onclick="selectRole('planner')">Planning Commission</div>
+        </div>
+      </div>
+      
+      <div class="form-group" id="factory-select-group">
+        <div class="form-label">Production Unit</div>
+        <select class="form-select" id="factory-select"><option value="">— Select unit —</option></select>
+      </div>
+      
+      <div class="form-group">
+        <div class="form-label">Access Code</div>
+        <input type="password" class="form-input" id="password" placeholder="••••••">
+      </div>
+      
+      <button class="btn btn-primary w-full" onclick="doLogin()" style="padding: 12px;">Authorize Access</button>
+      
+      <div style="margin-top: 24px; padding: 12px; background: var(--panel); border: var(--border-width) solid var(--border); font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);">
+        DEMO ACCESS<br>
+        Production Unit: <strong>1234</strong><br>
+        Planning Commission: <strong>gosplan</strong>
+      </div>
+    </div>
+    
+    <div class="login-info">
+      <div style="margin-bottom: 24px;">UNION OF SOVIET SOCIALIST REPUBLICS</div>
+      <div style="font-size: 13px; line-height: 1.8;">
+        <strong>STATE PLANNING COMMITTEE</strong><br>
+        Central Economic Coordination System<br>
+        · 25 Production Sectors<br>
+        · Material Balance Planning<br>
+        · Inter-Industry Coordination<br>
+        · Five-Year Plan Integration
+      </div>
+      <div class="login-quote">
+        "Proletarians of all lands, Unite!"
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION (will be shown after login) -->
+<div id="app-main" style="display: none;">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand" onclick="goTo('entry')">
+      <div class="header-emblem"></div>
+      <div class="header-title">GOS<span>PLAN</span></div>
+    </div>
+    
+    <nav class="header-nav">
+      <div class="header-nav-item" onclick="goTo('entry')" id="nav-entry">Production Census</div>
+      <div class="header-nav-item" onclick="goTo('plan')" id="nav-plan">National Plan</div>
+      <div class="header-nav-item" onclick="goTo('bid')" id="nav-bid">Output Commitment</div>
+    </nav>
+    
+    <div class="header-cycle">
+      <div class="cycle-indicator"></div>
+      <span class="cycle-label">FIVE-YEAR PLAN · 2024</span>
+    </div>
+    
+    <div style="margin-left: 16px;">
+      <button class="btn btn-ghost" onclick="doLogout()" style="padding: 6px 12px;">EXIT</button>
+    </div>
+  </header>
+
+  <!-- PRODUCTION CENSUS PAGE -->
+  <div id="page-entry" style="display: none;">
+    <div class="entry-layout">
+      <!-- Sidebar -->
+      <div class="entry-sidebar">
+        <div class="factory-card">
+          <div class="factory-id" id="sb-id">—</div>
+          <div class="factory-name" id="sb-name">—</div>
+          <div class="factory-region" id="sb-region">—</div>
+        </div>
+        
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-item current" onclick="goTo('entry')">⊞ Production Census</div>
+          <div class="sidebar-nav-item" onclick="goTo('plan')">◈ National Plan</div>
+          <div class="sidebar-nav-item" onclick="goTo('bid')">◎ Output Commitment</div>
+        </div>
+        
+        <div id="factory-status-box" class="status-box" style="display: none;">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-bottom: 8px;">SUBMISSION STATUS</div>
+          <div class="status-row"><span class="label">Submitted</span><span id="st-time">—</span></div>
+          <div class="status-row"><span class="label">Capital rows</span><span id="st-cap">—</span></div>
+          <div class="status-row"><span class="label">Output goods</span><span id="st-out">—</span></div>
+          <div class="status-row"><span class="label">Status</span><span><span class="badge badge-green">Received</span></span></div>
+        </div>
+        
+        <div id="planner-submissions" style="display: none;">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin: 16px 0 8px;">UNIT SUBMISSIONS</div>
+          <div id="submissions-list" style="background: var(--panel); border: var(--border-width) solid var(--border);"></div>
+          <button class="btn btn-outline w-full mt-16" style="font-size: 10px;" onclick="openResetModal()">Reset All Data</button>
+        </div>
+        
+        <!-- Allocations container -->
+        <div id="allocations-container" class="mt-16"></div>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="entry-main">
+        <!-- Factory View -->
+        <div id="factory-view">
+          <div style="margin-bottom: 24px;">
+            <div class="page-title">PRODUCTION CENSUS</div>
+            <div class="page-subtitle">Report capacity and input requirements</div>
+          </div>
+          
+          <div id="submitted-banner" class="alert alert-success" style="display: none;">✓ Report submitted. Re-submission permitted.</div>
+          
+          <div class="card mb-24">
+            <div class="card-header">1. General Information</div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div class="form-group">
+                  <div class="form-label">Production Sector</div>
+                  <select class="form-select" id="sector-select"><option value="">— Select sector —</option></select>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Reporting Period</div>
+                  <input class="form-input" type="text" value="FIVE-YEAR PLAN 2024" readonly>
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Total Workforce</div>
+                  <input class="form-input" type="number" id="workforce" placeholder="0" min="0">
+                </div>
+                <div class="form-group">
+                  <div class="form-label">Days Operational</div>
+                  <input class="form-input" type="number" id="days-op" placeholder="365" min="0" max="365">
+                </div>
+                <div class="form-group" style="grid-column: 1/-1;">
+                  <div class="form-label">Notes</div>
+                  <textarea class="form-textarea" id="notes" placeholder="Operational constraints..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card mb-24">
+            <div class="card-header">2. Capital Stock</div>
+            <div class="card-body">
+              <table class="table">
+                <thead><tr><th>Asset Type</th><th>Qty</th><th>Unit</th><th>In Service</th><th>Under Repair</th><th>Age</th><th></th></tr></thead>
+                <tbody id="capital-body"></tbody>
+              </table>
+              <button class="btn btn-ghost w-full mt-8" onclick="addCapRow()">+ Add Asset</button>
+            </div>
+          </div>
+          
+          <div class="card mb-24">
+            <div class="card-header">3. Output Capacity</div>
+            <div class="card-body">
+              <table class="table">
+                <thead><tr><th>Product</th><th>Max Capacity</th><th>Unit</th><th>Current Output</th><th>Utilisation</th><th></th></tr></thead>
+                <tbody id="output-body"></tbody>
+              </table>
+              <button class="btn btn-ghost w-full mt-8" onclick="addOutRow()">+ Add Product</button>
+            </div>
+          </div>
+          
+          <div class="card mb-24">
+            <div class="card-header">4. Input Requirements</div>
+            <div class="card-body">
+              <table class="table">
+                <thead><tr><th>Input Good</th><th>Qty Required</th><th>Unit</th><th>Supplying Sector</th><th></th></tr></thead>
+                <tbody id="input-body"></tbody>
+              </table>
+              <button class="btn btn-ghost w-full mt-8" onclick="addInpRow()">+ Add Input</button>
+            </div>
+          </div>
+          
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px;">
+            <button class="btn btn-ghost" onclick="loadDraft()">Restore Draft</button>
+            <button class="btn btn-outline" onclick="saveDraft()">Save Draft</button>
+            <button class="btn btn-primary" onclick="submitReport()" id="submit-btn">Submit Report</button>
+          </div>
+        </div>
+        
+        <!-- Planner View -->
+        <div id="planner-view" style="display: none;">
+          <div style="margin-bottom: 24px;">
+            <div class="page-title">UNIT SUBMISSIONS</div>
+            <div class="page-subtitle">Production census data from all units</div>
+          </div>
+          
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Units Submitted</div>
+              <div class="kpi-number" id="p-submitted">0</div>
+              <div class="kpi-trend">of <span id="p-total">5</span> total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Workforce</div>
+              <div class="kpi-number" id="p-workforce">—</div>
+              <div class="kpi-trend">persons</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Capital Assets</div>
+              <div class="kpi-number" id="p-capital">—</div>
+              <div class="kpi-trend">total rows</div>
+            </div>
+          </div>
+          
+          <div id="planner-factory-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATIONAL PLAN PAGE -->
+  <div id="page-plan" style="display: none; padding: 24px;">
+    <!-- Published/Unpublished Banners -->
+    <div id="published-banner" class="alert alert-success" style="display: none; margin-bottom: 16px;">✓ Plan published — units may now submit commitments</div>
+    <div id="unpublished-banner" class="alert alert-warning" style="display: none; margin-bottom: 16px; justify-content: space-between;">
+      <span>⚠ Plan not published</span>
+      <button class="btn btn-gold" style="padding: 4px 12px;" onclick="publishPlan()">Publish Plan</button>
+    </div>
+    
+    <!-- KPI Dashboard -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Gross Output X*</div>
+        <div class="kpi-number" id="s-xstar">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Consumption C*</div>
+        <div class="kpi-number" id="s-cstar">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Investment ΔK</div>
+        <div class="kpi-number" id="s-dk">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Sectors</div>
+        <div class="kpi-number">25</div>
+      </div>
+    </div>
+    
+    <!-- Balance Sheet -->
+    <div class="balance-sheet">
+      <div class="balance-header">
+        <h3>Material Balance Sheet</h3>
+        <span class="badge badge-dim">Supply / Demand</span>
+      </div>
+      <div class="balance-grid" id="balance-grid"></div>
+    </div>
+    
+    <!-- Bottleneck Alert -->
+    <div id="bottleneck-container"></div>
+    
+    <!-- Plan Table -->
+    <div style="margin: 24px 0;">
+      <div class="page-title" style="font-size: 20px;">SECTORAL TARGETS</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0;">
+        <input class="form-input" type="text" id="plan-search" placeholder="Search sectors..." style="width: 240px;">
+      </div>
+      
+      <div style="overflow-x: auto;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th onclick="planSortBy('id')">#</th>
+              <th onclick="planSortBy('name')">Sector</th>
+              <th>Unit</th>
+              <th onclick="planSortBy('x_star')">X*</th>
+              <th onclick="planSortBy('c_star')">C*</th>
+              <th onclick="planSortBy('delta_k')">ΔK</th>
+              <th>Coverage</th>
+            </tr>
+          </thead>
+          <tbody id="plan-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTPUT COMMITMENT PAGE -->
+  <div id="page-bid" style="display: none;">
+    <!-- Phase Tabs -->
+    <div class="phase-tabs">
+      <div class="phase-tab active" id="tab-r1" onclick="trySwitch(1)">
+        <span class="phase-number" id="rnum-1">1</span>
+        <span>Primary Commitment Phase</span>
+      </div>
+      <div class="phase-tab locked" id="tab-r2" onclick="trySwitch(2)">
+        <span class="phase-number" id="rnum-2">2</span>
+        <span>Residual Allocation Phase</span>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; padding: 0 16px; gap: 8px;">
+        <span class="badge badge-gold" id="round-status">—</span>
+        <span class="text-mono text-dim" style="font-size: 10px;" id="round-info">—</span>
+      </div>
+    </div>
+    
+    <!-- Leontief Matrix -->
+    <div style="padding: 16px 24px; background: var(--surface); border-bottom: var(--border-width) solid var(--border);">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+        <span class="badge badge-gold">Input-Output Matrix</span>
+        <span class="text-dim text-mono" style="font-size: 10px;">Inter-sectoral flows</span>
+      </div>
+      <div class="matrix-container" id="leontief-matrix"></div>
+    </div>
+    
+    <!-- Main Layout -->
+    <div class="bid-layout">
+      <div class="bid-main">
+        <div id="plan-locked-notice" style="display: none; text-align: center; padding: 48px;">
+          <div style="font-size: 32px; margin-bottom: 16px;">📋</div>
+          <div style="font-size: 18px; margin-bottom: 8px;">PLAN NOT PUBLISHED</div>
+          <div class="text-dim">Awaiting publication by Planning Commission</div>
+        </div>
+        
+        <div id="round1-content" style="display: none;">
+          <div class="card mb-16" style="border-left-color: var(--gold);">
+            <div class="card-body">
+              <strong>Primary Commitment Phase</strong><br>
+              <span class="text-dim">Commit to production quantities. Binding commitments for the planning period.</span>
+            </div>
+          </div>
+          <div id="bid-cards-r1"></div>
+        </div>
+        
+        <div id="round2-content" style="display: none;">
+          <div class="card mb-16" style="border-left-color: var(--red);">
+            <div class="card-body">
+              <strong>Residual Allocation Phase</strong><br>
+              <span class="text-dim">Additional commitments for sectors not fully covered.</span>
+            </div>
+          </div>
+          <div id="round2-inner"></div>
+        </div>
+        
+        <div id="planner-bid-view" style="display: none;">
+          <div style="margin-bottom: 24px;">
+            <div class="page-title" style="font-size: 20px;">COMMITMENT OVERVIEW</div>
+          </div>
+          
+          <div class="kpi-grid" style="margin-bottom: 24px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Phase 1 Submitted</div>
+              <div class="kpi-number" id="p-r1-count">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Phase 2 Submitted</div>
+              <div class="kpi-number" id="p-r2-count">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sectors ≥100%</div>
+              <div class="kpi-number" id="p-covered">0</div>
+            </div>
+          </div>
+          
+          <div id="planner-bid-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;"></div>
+        </div>
+      </div>
+      
+      <!-- Sidebar -->
+      <div class="bid-sidebar">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 16px;">Aggregate Coverage</div>
+        <div id="coverage-list"></div>
+        
+        <div style="margin-top: 24px; padding-top: 16px; border-top: var(--border-width) solid var(--border);">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Unit Status</div>
+          <div class="status-row"><span class="label">Unit</span><span id="sum-factory">—</span></div>
+          <div class="status-row"><span class="label">Phase</span><span id="sum-round">1</span></div>
+          <div class="status-row"><span class="label">Sectors</span><span id="sum-items">0</span></div>
+          <div class="status-row"><span class="label">Phase 1</span><span><span class="badge badge-dim" id="sum-r1-status">Not submitted</span></span></div>
+          <div class="status-row"><span class="label">Phase 2</span><span><span class="badge badge-dim" id="sum-r2-status">Locked</span></span></div>
+          
+          <button class="btn btn-primary w-full mt-16" id="bid-submit-btn" onclick="submitBid()">Submit Commitment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="sector-modal" onclick="closeModal('sector-modal', event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="text-mono text-sm text-red" id="m-tag">—</div>
+        <div style="font-size: 20px; font-family: var(--font-display);" id="m-name">—</div>
+      </div>
+      <button class="btn btn-ghost" onclick="closeModal('sector-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reset-modal" onclick="closeModal('reset-modal', event)">
+  <div class="modal" style="width: 360px;">
+    <div class="modal-header">
+      <div class="text-red">⚠ Reset Data</div>
+      <button class="btn btn-ghost" onclick="closeModal('reset-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 16px;">Clear all census and commitment data. This cannot be undone.</p>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-ghost" style="flex: 1;" onclick="closeModal('reset-modal')">Cancel</button>
+        <button class="btn btn-primary" style="flex: 1; background: var(--red);" onclick="resetAll()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════
+const FACTORIES = [
+  { id:'F-001', name:'Bhilai Steel Plant', sector:9, region:'Chhattisgarh', password:'1234' },
+  { id:'F-002', name:'NTPC Power Station', sector:13, region:'Uttar Pradesh', password:'1234' },
+  { id:'F-003', name:'HMT Tractor Factory', sector:10, region:'Pinjore', password:'1234' },
+  { id:'F-004', name:'IOCL Refinery', sector:7, region:'Haryana', password:'1234' },
+  { id:'F-005', name:'DVC Hydroelectric', sector:13, region:'West Bengal', password:'1234' },
+  { id:'PLAN', name:'Planning Commission', sector:null, region:'Moscow', password:'gosplan' },
+];
+
+const SECTORS = [
+  {id:1, name:'Agriculture', unit:'Tonnes', x_star:64820, c_star:21400, delta_k:980},
+  {id:2, name:'Mining', unit:'Tonnes', x_star:31200, c_star:4200, delta_k:830},
+  {id:3, name:'Food Processing', unit:'Tonnes', x_star:98600, c_star:78200, delta_k:570},
+  {id:4, name:'Textiles', unit:'Units', x_star:42100, c_star:31000, delta_k:210},
+  {id:5, name:'Wood Products', unit:'m³', x_star:18400, c_star:8100, delta_k:420},
+  {id:6, name:'Paper', unit:'Tonnes', x_star:14200, c_star:6400, delta_k:140},
+  {id:7, name:'Chemicals', unit:'Tonnes', x_star:41800, c_star:18600, delta_k:670},
+  {id:8, name:'Plastics', unit:'Tonnes', x_star:22100, c_star:9800, delta_k:310},
+  {id:9, name:'Metals', unit:'Tonnes', x_star:38700, c_star:4200, delta_k:1100},
+  {id:10, name:'Metal Products', unit:'Units', x_star:29400, c_star:12100, delta_k:480},
+  {id:11, name:'Electrical Equipment', unit:'Units', x_star:24600, c_star:14200, delta_k:560},
+  {id:12, name:'Transport Equipment', unit:'Units', x_star:31800, c_star:22400, delta_k:920},
+  {id:13, name:'Electricity', unit:'GWh', x_star:118400, c_star:62100, delta_k:1540},
+  {id:14, name:'Water Supply', unit:'ML', x_star:28600, c_star:18400, delta_k:280},
+  {id:15, name:'Construction', unit:'Projects', x_star:54200, c_star:38600, delta_k:2310},
+  {id:16, name:'Trade', unit:'Txns', x_star:142600, c_star:98400, delta_k:840},
+  {id:17, name:'Transport', unit:'Tonne-km', x_star:88200, c_star:42100, delta_k:1240},
+  {id:18, name:'Hospitality', unit:'Covers', x_star:76400, c_star:71200, delta_k:480},
+  {id:19, name:'Telecom', unit:'TB', x_star:48200, c_star:31400, delta_k:620},
+  {id:20, name:'Finance', unit:'Contracts', x_star:62100, c_star:38200, delta_k:210},
+  {id:21, name:'Real Estate', unit:'Units', x_star:44800, c_star:38600, delta_k:1950},
+  {id:22, name:'Professional Services', unit:'Hours', x_star:58400, c_star:28400, delta_k:340},
+  {id:23, name:'Public Admin', unit:'FTEs', x_star:38200, c_star:38200, delta_k:420},
+  {id:24, name:'Education', unit:'Students', x_star:52400, c_star:52400, delta_k:380},
+  {id:25, name:'Healthcare', unit:'Episodes', x_star:68200, c_star:68200, delta_k:890},
+];
+
+const ASSET_TYPES = ['Machinery', 'Vehicles', 'Buildings', 'Tools', 'Computers', 'Reactors', 'Conveyors', 'Tanks', 'Generators'];
+const GOOD_UNITS = ['Tonnes', 'Units', 'kWh', 'GWh', 'm³', 'ML', 'Litres', 'Covers', 'FTEs', 'Hours', 'Tonne-km'];
+const ASSET_UNITS = ['Units', 'Tonnes', 'm²', 'kW', 'Sets'];
+
+// ==================== BACKEND API CLIENT ====================
+const API_BASE = 'http://localhost:8000/api';
+
+class GosplanAPI {
+    constructor() {
+        this.token = localStorage.getItem('gosplan_token');
+        this.factoryId = localStorage.getItem('gosplan_factory_id');
+    }
+
+    async request(endpoint, options = {}) {
+        const url = `${API_BASE}${endpoint}`;
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(this.token && { 'Authorization': `Bearer ${this.token}` })
+        };
+
+        try {
+            const response = await fetch(url, {
+                ...options,
+                headers
+            });
+            
+            if (!response.ok) {
+                const error = await response.text();
+                console.error('API Error Response:', error);
+                throw new Error(error);
+            }
+            
+            return await response.json();
+        } catch (error) {
+            console.error('API Error:', error);
+            toast('Network error - using local storage fallback', 'error');
+            return null;
+        }
+    }
+
+    async login(factoryId, password) {
+        const data = await this.request('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ factory_id: factoryId, password })
+        });
+        
+        if (data?.token) {
+            this.token = data.token;
+            this.factoryId = data.factory_id;
+            localStorage.setItem('gosplan_token', data.token);
+            localStorage.setItem('gosplan_factory_id', data.factory_id);
+            localStorage.setItem('gosplan_user_role', data.role);
+            localStorage.setItem('gosplan_user_name', data.factory_name);
+            console.log('Login successful:', data);
+        } else {
+            console.log('Login failed - no token received');
+        }
+        
+        return data;
+    }
+
+    async submitCensus(censusData) {
+        return this.request('/census/submit', {
+            method: 'POST',
+            body: JSON.stringify(censusData)
+        });
+    }
+
+    async getCensus(factoryId) {
+        return this.request(`/census/${factoryId}`);
+    }
+
+    async submitCommitment(factoryId, phase, commitments) {
+        return this.request('/commitments/submit', {
+            method: 'POST',
+            body: JSON.stringify({
+                factory_id: factoryId,
+                phase,
+                commitments
+            })
+        });
+    }
+
+    async getAllocations(factoryId) {
+        return this.request(`/allocations/${factoryId}`);
+    }
+
+    async computeAllocations() {
+        return this.request('/allocations/compute', { method: 'POST' });
+    }
+
+    async approveAllocations(factoryId, allocationIds) {
+        return this.request('/allocations/approve', {
+            method: 'POST',
+            body: JSON.stringify({
+                factory_id: factoryId,
+                allocation_ids: allocationIds
+            })
+        });
+    }
+
+    async getPlanStatus() {
+        return this.request('/plan/status');
+    }
+
+    async publishPlan() {
+        return this.request('/plan/publish', { method: 'POST' });
+    }
+}
+
+const api = new GosplanAPI();
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+const S = {
+  getSession() { return JSON.parse(localStorage.getItem('gosplan_session') || 'null'); },
+  setSession(u) { localStorage.setItem('gosplan_session', JSON.stringify(u)); },
+  clearSession() { localStorage.removeItem('gosplan_session'); },
+  isPlanner() { return this.getSession()?.role === 'planner'; },
+  isFactory() { return this.getSession()?.role === 'factory'; },
+  
+  getPlan() { return JSON.parse(localStorage.getItem('gosplan_plan') || 'null'); },
+  publishPlan() { localStorage.setItem('gosplan_plan', JSON.stringify({ publishedAt: new Date().toISOString() })); },
+  
+  getEntries() { return JSON.parse(localStorage.getItem('gosplan_entries') || '{}'); },
+  saveEntry(id, d) { const all = this.getEntries(); all[id] = { ...d, submittedAt: new Date().toISOString() }; localStorage.setItem('gosplan_entries', JSON.stringify(all)); },
+  
+  getBids() { return JSON.parse(localStorage.getItem('gosplan_bids') || '{}'); },
+  saveBid(fid, round, sid, qty) {
+    const all = this.getBids();
+    if (!all[fid]) all[fid] = {};
+    if (!all[fid][`r${round}`]) all[fid][`r${round}`] = {};
+    all[fid][`r${round}`][sid] = Number(qty);
+    localStorage.setItem('gosplan_bids', JSON.stringify(all));
+  },
+  
+  committed(round, sid) { return Object.values(this.getBids()).reduce((t, f) => t + Number(f?.[`r${round}`]?.[sid] || 0), 0); },
+  committedAll(sid) { return this.committed(1, sid) + this.committed(2, sid); },
+  
+  hasR1(fid) { const r = this.getBids()[fid]?.r1; return r && Object.values(r).some(v => Number(v) > 0); },
+  hasR2(fid) { const r = this.getBids()[fid]?.r2; return r && Object.values(r).some(v => Number(v) > 0); },
+  
+  resetAll() { ['gosplan_plan', 'gosplan_entries', 'gosplan_bids'].forEach(k => localStorage.removeItem(k)); FACTORIES.forEach(f => localStorage.removeItem(`draft_${f.id}`)); },
+  
+  getTotalInputs() {
+    const entries = this.getEntries();
+    const inputs = {};
+    Object.values(entries).forEach(entry => {
+      (entry.inputs || []).forEach(inp => {
+        if (inp.sector && inp.qty) inputs[inp.sector] = (inputs[inp.sector] || 0) + Number(inp.qty);
+      });
+    });
+    return inputs;
+  }
+};
+
+// ═══════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════
+const PAGES = ['login', 'entry', 'plan', 'bid'];
+function goTo(page) {
+  if (page === 'login') {
+    document.getElementById('page-login').style.display = 'flex';
+    document.getElementById('app-main').style.display = 'none';
+    return;
+  }
+  
+  document.getElementById('page-login').style.display = 'none';
+  document.getElementById('app-main').style.display = 'block';
+  
+  PAGES.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.style.display = 'none';
+  });
+  
+  document.getElementById('page-' + page).style.display = 'block';
+  
+  // Update nav active states
+  document.querySelectorAll('.header-nav-item').forEach(item => item.classList.remove('active'));
+  document.getElementById(`nav-${page}`)?.classList.add('active');
+  
+  if (page === 'plan') renderPlanPage();
+  if (page === 'bid') renderBidPage();
+  if (page === 'entry') renderEntryPage();
+}
+
+// ═══════════════════════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════════════════════
+function fmt(n, d = 0) { return isNaN(n) ? '—' : Number(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function pctFmt(n) { return isNaN(n) ? '—' : n.toFixed(1) + '%'; }
+function covColor(p) { return p >= 100 ? '#2A7A4F' : p >= 75 ? '#C49A1F' : '#9C1A1A'; }
+function timeAgo(iso) { if (!iso) return '—'; const s = Math.floor((Date.now() - new Date(iso)) / 1000); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; return Math.floor(s / 3600) + 'h ago'; }
+function selectOpts(options, val) { return options.map(u => `<option${u === val ? ' selected' : ''}>${u}</option>`).join(''); }
+
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderLeftColor = { info: '#C49A1F', success: '#2A7A4F', error: '#9C1A1A' }[type] || '#C49A1F';
+  el.innerHTML = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id, e) { if (!e || e.target === document.getElementById(id)) document.getElementById(id).classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════
+//  LOGIN
+// ═══════════════════════════════════════════════════════
+let selectedRole = 'factory';
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-factory').classList.toggle('active', role === 'factory');
+  document.getElementById('role-planner').classList.toggle('active', role === 'planner');
+  document.getElementById('factory-select-group').style.display = role === 'planner' ? 'none' : 'block';
+}
+
+async function doLogin() {
+    const pw = document.getElementById('password').value.trim();
+    if (!pw) { toast('Enter access code', 'error'); return; }
+    
+    if (selectedRole === 'planner') {
+        // Try backend first
+        const result = await api.login('PLAN', pw);
+        if (result) {
+            S.setSession({ 
+                id: 'PLAN', 
+                name: 'Planning Commission', 
+                role: 'planner', 
+                sector: null, 
+                region: 'Moscow' 
+            });
+            goTo('plan');
+            return;
+        }
+        
+        // Fallback to local authentication
+        if (pw === 'gosplan') {
+            S.setSession({ 
+                id: 'PLAN', 
+                name: 'Planning Commission', 
+                role: 'planner', 
+                sector: null, 
+                region: 'Moscow' 
+            });
+            goTo('plan');
+        } else {
+            toast('Invalid code', 'error');
+        }
+    } else {
+        const fid = document.getElementById('factory-select').value;
+        if (!fid) { toast('Select production unit', 'error'); return; }
+        
+        // Try backend first
+        const result = await api.login(fid, pw);
+        if (result) {
+            const f = FACTORIES.find(x => x.id === fid);
+            S.setSession({ 
+                id: f.id, 
+                name: f.name, 
+                role: 'factory', 
+                sector: f.sector, 
+                region: f.region 
+            });
+            goTo('entry');
+            return;
+        }
+        
+        // Fallback to local authentication
+        const f = FACTORIES.find(x => x.id === fid);
+        if (f && pw === f.password) {
+            S.setSession({ 
+                id: f.id, 
+                name: f.name, 
+                role: 'factory', 
+                sector: f.sector, 
+                region: f.region 
+            });
+            goTo('entry');
+        } else {
+            toast('Invalid code', 'error');
+        }
+    }
+}
+
+function doLogout() {
+  S.clearSession();
+  localStorage.removeItem('gosplan_token');
+  localStorage.removeItem('gosplan_factory_id');
+  localStorage.removeItem('gosplan_user_role');
+  localStorage.removeItem('gosplan_user_name');
+  document.getElementById('password').value = '';
+  goTo('login');
+}
+
+document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+FACTORIES.filter(f => f.id !== 'PLAN').forEach(f => {
+  const opt = document.createElement('option');
+  opt.value = f.id;
+  opt.textContent = `${f.id} — ${f.name} (${f.region})`;
+  document.getElementById('factory-select').appendChild(opt);
+});
+
+// ═══════════════════════════════════════════════════════
+//  ENTRY PAGE
+// ═══════════════════════════════════════════════════════
+function renderEntryPage() {
+  const user = S.getSession();
+  if (!user) return;
+  
+  document.getElementById('sb-id').textContent = user.id;
+  document.getElementById('sb-name').textContent = user.name;
+  document.getElementById('sb-region').textContent = user.region || '—';
+  
+  if (S.isPlanner()) {
+    document.getElementById('factory-view').style.display = 'none';
+    document.getElementById('planner-view').style.display = 'block';
+    document.getElementById('planner-submissions').style.display = 'block';
+    renderPlannerEntryView();
+  } else {
+    document.getElementById('factory-view').style.display = 'block';
+    document.getElementById('planner-view').style.display = 'none';
+    document.getElementById('factory-status-box').style.display = 'block';
+    initEntryForm(user);
+    // Check for allocations
+    setTimeout(viewAllocations, 500);
+  }
+}
+
+function initEntryForm(user) {
+  const sel = document.getElementById('sector-select');
+  if (sel.options.length <= 1) {
+    SECTORS.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = `${String(s.id).padStart(2, '0')} — ${s.name}`;
+      if (s.id === user.sector) o.selected = true;
+      sel.appendChild(o);
+    });
+  } else {
+    sel.value = user.sector || '';
+  }
+  
+  const existing = S.getEntries()[user.id];
+  if (existing) {
+    populateEntryFromData(existing);
+    showSubmittedBanner(existing);
+  } else {
+    seedEmptyRows();
+  }
+}
+
+function seedEmptyRows() {
+  document.getElementById('capital-body').innerHTML = '';
+  document.getElementById('output-body').innerHTML = '';
+  document.getElementById('input-body').innerHTML = '';
+  addCapRow();
+  addCapRow();
+  addOutRow();
+  addInpRow();
+}
+
+function showSubmittedBanner(data) {
+  document.getElementById('submitted-banner').style.display = 'flex';
+  document.getElementById('st-time').textContent = timeAgo(data.submittedAt);
+  document.getElementById('st-cap').textContent = (data.capital || []).length;
+  document.getElementById('st-out').textContent = (data.output || []).length;
+  document.getElementById('submit-btn').textContent = 'Re-submit Report';
+}
+
+function populateEntryFromData(data) {
+  if (data.sector) document.getElementById('sector-select').value = data.sector;
+  if (data.workforce) document.getElementById('workforce').value = data.workforce;
+  if (data.daysOperational) document.getElementById('days-op').value = data.daysOperational;
+  if (data.notes) document.getElementById('notes').value = data.notes;
+  
+  document.getElementById('capital-body').innerHTML = '';
+  document.getElementById('output-body').innerHTML = '';
+  document.getElementById('input-body').innerHTML = '';
+  
+  (data.capital || []).forEach(r => addCapRow(r));
+  (data.output || []).forEach(r => addOutRow(r));
+  (data.inputs || []).forEach(r => addInpRow(r));
+  
+  if (!(data.capital?.length)) addCapRow();
+  if (!(data.output?.length)) addOutRow();
+  if (!(data.inputs?.length)) addInpRow();
+}
+
+function addCapRow(d = {}) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><select class="form-select">${selectOpts(ASSET_TYPES, d.type || ASSET_TYPES[0])}</select></td>
+    <td><input class="form-input" type="number" min="0" value="${d.qty || ''}" placeholder="0"></td>
+    <td><select class="form-select">${selectOpts(ASSET_UNITS, d.unit || 'Units')}</select></td>
+    <td><input class="form-input" type="number" min="0" value="${d.inService || ''}" placeholder="0"></td>
+    <td><input class="form-input" type="number" min="0" value="${d.underRepair || ''}" placeholder="0"></td>
+    <td><input class="form-input" type="number" min="0" value="${d.age || ''}" placeholder="0"></td>
+    <td><button class="btn btn-ghost" style="padding: 4px 8px;" onclick="this.closest('tr').remove()">✕</button></td>
+  `;
+  document.getElementById('capital-body').appendChild(tr);
+}
+
+function addOutRow(d = {}) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="form-input" type="text" value="${d.good || ''}" placeholder="Product"></td>
+    <td><input class="form-input" type="number" min="0" value="${d.capacity || ''}" placeholder="0" oninput="calcUtil(this)"></td>
+    <td><select class="form-select">${selectOpts(GOOD_UNITS, d.unit || 'Tonnes')}</select></td>
+    <td><input class="form-input" type="number" min="0" value="${d.current || ''}" placeholder="0" oninput="calcUtil(this)"></td>
+    <td class="util-cell" style="font-family: var(--font-mono); color: var(--gold);">${d.capacity && d.current ? pctFmt(d.current / d.capacity * 100) : '—'}</td>
+    <td><button class="btn btn-ghost" style="padding: 4px 8px;" onclick="this.closest('tr').remove()">✕</button></td>
+  `;
+  document.getElementById('output-body').appendChild(tr);
+}
+
+function calcUtil(inp) {
+  const row = inp.closest('tr');
+  const nums = row.querySelectorAll('input[type=number]');
+  const cap = parseFloat(nums[0].value) || 0;
+  const cur = parseFloat(nums[1].value) || 0;
+  row.querySelector('.util-cell').textContent = cap > 0 ? pctFmt(cur / cap * 100) : '—';
+}
+
+function addInpRow(d = {}) {
+  const sOpts = SECTORS.map(s => `<option value="${s.id}"${d.sector == s.id ? ' selected' : ''}>${s.id}. ${s.name.substring(0, 25)}</option>`).join('');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="form-input" type="text" value="${d.good || ''}" placeholder="Input"></td>
+    <td><input class="form-input" type="number" min="0" value="${d.qty || ''}" placeholder="0"></td>
+    <td><select class="form-select">${selectOpts(GOOD_UNITS, d.unit || 'Tonnes')}</select></td>
+    <td><select class="form-select"><option value="">— Select —</option>${sOpts}</select></td>
+    <td><button class="btn btn-ghost" style="padding: 4px 8px;" onclick="this.closest('tr').remove()">✕</button></td>
+  `;
+  document.getElementById('input-body').appendChild(tr);
+}
+
+function collectEntry() {
+  const capital = [...document.querySelectorAll('#capital-body tr')].map(tr => {
+    const s = tr.querySelectorAll('select');
+    const i = tr.querySelectorAll('input');
+    return {
+      type: s[0]?.value,
+      qty: i[0]?.value,
+      unit: s[1]?.value,
+      inService: i[1]?.value,
+      underRepair: i[2]?.value,
+      age: i[3]?.value
+    };
+  });
+  
+  const output = [...document.querySelectorAll('#output-body tr')].map(tr => {
+    const i = tr.querySelectorAll('input');
+    const s = tr.querySelector('select');
+    return {
+      good: i[0]?.value,
+      capacity: i[1]?.value,
+      unit: s?.value,
+      current: i[2]?.value
+    };
+  });
+  
+  const inputs = [...document.querySelectorAll('#input-body tr')].map(tr => {
+    const i = tr.querySelectorAll('input');
+    const s = tr.querySelectorAll('select');
+    return {
+      good: i[0]?.value,
+      qty: i[1]?.value,
+      unit: s[0]?.value,
+      sector: s[1]?.value
+    };
+  });
+  
+  return {
+    sector: document.getElementById('sector-select').value,
+    workforce: document.getElementById('workforce').value,
+    daysOperational: document.getElementById('days-op').value,
+    notes: document.getElementById('notes').value,
+    capital,
+    output,
+    inputs
+  };
+}
+
+function saveDraft() {
+  localStorage.setItem(`draft_${S.getSession().id}`, JSON.stringify(collectEntry()));
+  toast('Draft saved');
+}
+
+function loadDraft() {
+  const raw = localStorage.getItem(`draft_${S.getSession().id}`);
+  if (!raw) { toast('No draft found', 'error'); return; }
+  populateEntryFromData(JSON.parse(raw));
+  toast('Draft restored');
+}
+
+async function submitReport() {
+    const data = collectEntry();
+    if (!data.sector) { toast('Select sector', 'error'); return; }
+    if (!data.workforce) { toast('Enter workforce', 'error'); return; }
+    
+    // Add factory ID
+    data.factory_id = S.getSession().id;
+    
+    const result = await api.submitCensus(data);
+    
+    if (result) {
+        S.saveEntry(S.getSession().id, { ...data, submittedAt: result.submitted_at });
+        showSubmittedBanner({ ...data, submittedAt: result.submitted_at });
+        toast('Report submitted to backend');
+        
+        // Check for shadow prices
+        if (result.shadow_prices) {
+            console.log('Shadow prices:', result.shadow_prices);
+        }
+        
+        if (S.isFactory()) goTo('plan');
+    } else {
+        // Fallback to local storage
+        S.saveEntry(S.getSession().id, data);
+        showSubmittedBanner({ ...data, submittedAt: new Date().toISOString() });
+        toast('Report saved locally (backend unavailable)');
+    }
+}
+
+function renderPlannerEntryView() {
+  const all = S.getEntries();
+  const factories = FACTORIES.filter(f => f.id !== 'PLAN');
+  const submitted = Object.keys(all);
+  
+  document.getElementById('p-submitted').textContent = submitted.length;
+  document.getElementById('p-total').textContent = factories.length;
+  document.getElementById('p-workforce').textContent = fmt(Object.values(all).reduce((s, d) => s + Number(d.workforce || 0), 0));
+  document.getElementById('p-capital').textContent = fmt(Object.values(all).reduce((s, d) => s + (d.capital || []).length, 0));
+  
+  document.getElementById('submissions-list').innerHTML = factories.map(f => {
+    const sub = all[f.id];
+    return `<div style="padding: 8px 12px; border-bottom: var(--border-width) solid var(--border); font-family: var(--font-mono); font-size: 11px;">
+      <div style="display: flex; justify-content: space-between;">${f.name}<span>${sub ? '<span class="badge badge-green">✓</span>' : '<span class="badge badge-dim">pending</span>'}</span></div>
+      <div style="color: var(--text-muted); font-size: 10px;">${sub ? timeAgo(sub.submittedAt) : '—'}</div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('planner-factory-grid').innerHTML = factories.map(f => {
+    const sub = all[f.id];
+    const sector = SECTORS.find(s => s.id == sub?.sector);
+    if (!sub) {
+      return `<div class="card"><div class="card-header">${f.name}</div><div class="card-body"><div class="text-dim text-center">No submission</div></div></div>`;
+    }
+    return `<div class="card">
+      <div class="card-header" style="display: flex; justify-content: space-between;">${f.name}<span class="badge badge-green">✓</span></div>
+      <div class="card-body">
+        <div class="status-row"><span class="label">Sector</span><span>${sector?.name || sub.sector}</span></div>
+        <div class="status-row"><span class="label">Workforce</span><span>${fmt(sub.workforce)}</span></div>
+        <div class="status-row"><span class="label">Assets</span><span>${(sub.capital || []).length} types</span></div>
+        <div class="status-row"><span class="label">Outputs</span><span>${(sub.output || []).length} goods</span></div>
+        <div class="text-muted text-sm mt-8">${timeAgo(sub.submittedAt)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  ALLOCATIONS
+// ═══════════════════════════════════════════════════════
+async function viewAllocations() {
+    const user = S.getSession();
+    if (!user || user.role !== 'factory') return;
+    
+    const allocations = await api.getAllocations(user.id);
+    
+    if (allocations && allocations.length > 0) {
+        let html = '<div class="card"><div class="card-header">Resource Allocations</div><div class="card-body">';
+        
+        allocations.forEach(alloc => {
+            html += `
+                <div class="status-row">
+                    <span class="label">${alloc.input || 'Resource'}</span>
+                    <span>${alloc.quantity || 0} from ${alloc.from_factory || 'unknown'}</span>
+                    <span class="badge ${alloc.approved ? 'badge-green' : 'badge-gold'}">
+                        ${alloc.approved ? 'Approved' : 'Pending'}
+                    </span>
+                </div>
+            `;
+        });
+        
+        if (!allocations.every(a => a.approved)) {
+            html += `<button class="btn btn-primary w-full mt-16" onclick="approveAllocations()">Approve All</button>`;
+        }
+        
+        html += '</div></div>';
+        
+        const container = document.getElementById('allocations-container');
+        if (container) container.innerHTML = html;
+    }
+}
+
+async function approveAllocations() {
+    const user = S.getSession();
+    const allocations = await api.getAllocations(user.id);
+    const ids = allocations.map((_, i) => i.toString());
+    
+    const result = await api.approveAllocations(user.id, ids);
+    if (result) {
+        toast('Allocations approved');
+        viewAllocations();
+    }
+}
+
+// ═══════════════════════════════════════════════════════
+//  PLAN PAGE
+// ═══════════════════════════════════════════════════════
+let planSort = { key: 'x_star', dir: -1 };
+let planFilter = 'all';
+const totalX = SECTORS.reduce((s, x) => s + x.x_star, 0);
+const totalC = SECTORS.reduce((s, x) => s + x.c_star, 0);
+const totalDK = SECTORS.reduce((s, x) => s + x.delta_k, 0);
+
+function renderPlanPage() {
+  document.getElementById('s-xstar').textContent = fmt(totalX);
+  document.getElementById('s-cstar').textContent = fmt(totalC);
+  document.getElementById('s-dk').textContent = fmt(totalDK);
+  
+  const pub = S.getPlan();
+  document.getElementById('published-banner').style.display = pub ? 'flex' : 'none';
+  document.getElementById('unpublished-banner').style.display = (!pub && S.isPlanner()) ? 'flex' : 'none';
+  
+  renderBalanceSheet();
+  renderBottleneckAlerts();
+  renderPlanTable();
+}
+
+function renderBalanceSheet() {
+  const balanceGrid = document.getElementById('balance-grid');
+  const inputs = S.getTotalInputs();
+  
+  let html = '';
+  SECTORS.slice(0, 9).forEach(s => {
+    const output = S.committedAll(s.id);
+    const required = inputs[s.id] || 0;
+    const balance = output - required;
+    const status = balance < 0 ? 'critical' : balance < required * 0.1 ? 'warning' : 'good';
+    
+    html += `
+      <div class="balance-item ${status}">
+        <div class="balance-label">${s.name}</div>
+        <div><span class="balance-value">${fmt(output)}</span><span class="balance-unit">/ ${fmt(required)}</span></div>
+        <div class="balance-gap ${status}">${balance < 0 ? 'Shortfall ' + fmt(Math.abs(balance)) : 'Surplus ' + fmt(balance)}</div>
+        <div class="progress"><div class="progress-fill ${status}" style="width: ${required > 0 ? Math.min(100, output / required * 100) : 0}%"></div></div>
+      </div>
+    `;
+  });
+  
+  balanceGrid.innerHTML = html;
+}
+
+function renderBottleneckAlerts() {
+  const container = document.getElementById('bottleneck-container');
+  const inputs = S.getTotalInputs();
+  const bottlenecks = [];
+  
+  SECTORS.forEach(s => {
+    const output = S.committedAll(s.id);
+    const required = inputs[s.id] || 0;
+    if (required > 0 && output < required * 0.8) {
+      bottlenecks.push({ name: s.name, deficit: required - output });
+    }
+  });
+  
+  if (bottlenecks.length > 0) {
+    container.innerHTML = `
+      <div class="bottleneck-alert">
+        <span>⚠</span>
+        <span>Bottlenecks: ${bottlenecks.slice(0, 3).map(b => `${b.name} (-${fmt(b.deficit)})`).join(' • ')}</span>
+      </div>
+    `;
+  } else {
+    container.innerHTML = '';
+  }
+}
+
+function setPlanFilter(f, el) {
+  planFilter = f;
+  document.querySelectorAll('#page-plan .btn-ghost').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderPlanTable();
+}
+
+function planSortBy(key) {
+  if (planSort.key === key) planSort.dir *= -1;
+  else { planSort.key = key; planSort.dir = -1; }
+  renderPlanTable();
+}
+
+function renderPlanTable() {
+  const q = (document.getElementById('plan-search')?.value || '').toLowerCase();
+  let data = SECTORS.map(s => ({ ...s, committed: S.committedAll(s.id), pct: s.x_star > 0 ? Math.min(100, S.committedAll(s.id) / s.x_star * 100) : 0 }));
+  
+  data = data.filter(s => {
+    if (q && !s.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  
+  const { key, dir } = planSort;
+  data.sort((a, b) => a[key] < b[key] ? dir : a[key] > b[key] ? -dir : 0);
+  
+  const tb = document.getElementById('plan-body');
+  tb.innerHTML = '';
+  const user = S.getSession();
+  
+  data.forEach(s => {
+    const col = covColor(s.pct);
+    const isMine = user?.role === 'factory' && user.sector === s.id;
+    const tr = document.createElement('tr');
+    if (isMine) tr.classList.add('mine');
+    tr.innerHTML = `
+      <td>${String(s.id).padStart(2, '0')}</td>
+      <td>${s.name}${isMine ? ' ★' : ''}</td>
+      <td class="text-muted">${s.unit}</td>
+      <td class="text-right">${fmt(s.x_star)}</td>
+      <td class="text-right" style="color: var(--success);">${fmt(s.c_star)}</td>
+      <td class="text-right" style="color: var(--gold);">${fmt(s.delta_k)}</td>
+      <td>
+        <span style="color: ${col};">${s.pct.toFixed(0)}%</span>
+        <span class="text-muted">(${fmt(s.committed)}/${fmt(s.x_star)})</span>
+        <div class="progress"><div class="progress-fill" style="width: ${s.pct.toFixed(1)}%; background: ${col};"></div></div>
+      </td>
+    `;
+    tr.style.cursor = 'pointer';
+    tr.onclick = () => openSectorModal(s);
+    tb.appendChild(tr);
+  });
+}
+
+async function publishPlan() {
+    const result = await api.publishPlan();
+    if (result) {
+        S.publishPlan();
+        renderPlanPage();
+        toast('Plan published to backend');
+    } else {
+        // Fallback
+        S.publishPlan();
+        renderPlanPage();
+        toast('Plan published locally');
+    }
+}
+
+function openSectorModal(s) {
+  const r1 = S.committed(1, s.id);
+  const r2 = S.committed(2, s.id);
+  const total = r1 + r2;
+  const pct = s.x_star > 0 ? Math.min(100, total / s.x_star * 100) : 0;
+  const intermediate = s.x_star - s.c_star - s.delta_k;
+  
+  document.getElementById('m-tag').textContent = 'SECTOR ' + String(s.id).padStart(2, '0');
+  document.getElementById('m-name').textContent = s.name;
+  document.getElementById('m-body').innerHTML = `
+    <div class="status-row"><span class="label">Gross Output X*</span><span class="text-xl" style="color: var(--gold);">${fmt(s.x_star)} ${s.unit}</span></div>
+    <div class="status-row"><span class="label">Consumption C*</span><span style="color: var(--success);">${fmt(s.c_star)}</span></div>
+    <div class="status-row"><span class="label">Investment ΔK</span><span style="color: var(--gold);">${fmt(s.delta_k)}</span></div>
+    <div class="status-row"><span class="label">Intermediate</span><span>${fmt(Math.max(0, intermediate))}</span></div>
+    <div class="divider" style="margin: 12px 0;"></div>
+    <div class="status-row"><span class="label">Committed</span><span style="color: ${covColor(pct)};">${fmt(total)} (${pct.toFixed(1)}%)</span></div>
+    <div class="status-row"><span class="label">Residual</span><span style="color: ${total < s.x_star ? 'var(--danger)' : 'var(--success)'};">${fmt(Math.max(0, s.x_star - total))}</span></div>
+    <div class="progress" style="height: 6px;"><div class="progress-fill" style="width: ${pct.toFixed(1)}%; background: ${covColor(pct)};"></div></div>
+  `;
+  openModal('sector-modal');
+}
+
+// ═══════════════════════════════════════════════════════
+//  BID PAGE
+// ═══════════════════════════════════════════════════════
+let currentRound = 1;
+
+function renderBidPage() {
+  const user = S.getSession();
+  if (!user) return;
+  
+  document.getElementById('sum-factory').textContent = user.name;
+  renderLeontiefMatrix();
+  
+  if (S.isPlanner()) {
+    document.getElementById('plan-locked-notice').style.display = 'none';
+    document.getElementById('round1-content').style.display = 'none';
+    document.getElementById('round2-content').style.display = 'none';
+    document.getElementById('planner-bid-view').style.display = 'block';
+    document.getElementById('bid-submit-btn').style.display = 'none';
+    document.getElementById('tab-r1').classList.add('locked');
+    document.getElementById('tab-r2').classList.add('locked');
+    document.getElementById('round-status').textContent = 'PLANNER VIEW';
+    renderPlannerBidView();
+    updateCoverage();
+    return;
+  }
+  
+  if (!S.getPlan()) {
+    document.getElementById('plan-locked-notice').style.display = 'block';
+    document.getElementById('round1-content').style.display = 'none';
+    document.getElementById('round2-content').style.display = 'none';
+    document.getElementById('tab-r1').classList.add('locked');
+    document.getElementById('tab-r2').classList.add('locked');
+    document.getElementById('round-status').textContent = 'PLAN LOCKED';
+    updateCoverage();
+    return;
+  }
+  
+  document.getElementById('tab-r1').classList.remove('locked');
+  if (S.hasR1(user.id)) document.getElementById('tab-r2').classList.remove('locked');
+  if (S.hasR1(user.id)) { document.getElementById('rnum-1').style.background = 'var(--success)'; document.getElementById('tab-r1').classList.add('done'); }
+  if (S.hasR2(user.id)) { document.getElementById('rnum-2').style.background = 'var(--success)'; document.getElementById('tab-r2').classList.add('done'); }
+  
+  updateStatusBadges();
+  switchRound(currentRound);
+}
+
+function renderLeontiefMatrix() {
+  const container = document.getElementById('leontief-matrix');
+  const entries = S.getEntries();
+  const topSectors = SECTORS.slice(0, 8);
+  
+  let html = '<table class="matrix-table"><tr><th>Producer/Consumer</th>';
+  topSectors.forEach(s => html += `<th>${s.id}</th>`);
+  html += '<th>Total</th></tr>';
+  
+  topSectors.forEach(row => {
+    html += `<tr><td>${row.id}. ${row.name.substring(0, 15)}</td>`;
+    let rowTotal = 0;
+    topSectors.forEach(col => {
+      let flow = 0;
+      Object.values(entries).forEach(entry => {
+        if (entry.sector == col.id) {
+          (entry.inputs || []).forEach(inp => {
+            if (inp.sector == row.id) flow += Number(inp.qty) || 0;
+          });
+        }
+      });
+      rowTotal += flow;
+      html += `<td>${flow > 0 ? fmt(flow) : '—'}</td>`;
+    });
+    html += `<td><strong>${fmt(rowTotal)}</strong></td></tr>`;
+  });
+  
+  html += '</table>';
+  container.innerHTML = html;
+}
+
+function trySwitch(r) {
+  if (r === 2 && document.getElementById('tab-r2').classList.contains('locked')) {
+    toast('Complete Phase 1 first', 'error');
+    return;
+  }
+  switchRound(r);
+}
+
+function switchRound(r) {
+  currentRound = r;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-r${r}`).classList.add('active');
+  document.getElementById('round1-content').style.display = r === 1 ? 'block' : 'none';
+  document.getElementById('round2-content').style.display = r === 2 ? 'block' : 'none';
+  document.getElementById('round-status').textContent = `PHASE ${r} ACTIVE`;
+  document.getElementById('sum-round').textContent = `Phase ${r}`;
+  
+  if (r === 1) buildRound1();
+  if (r === 2) buildRound2();
+  updateCoverage();
+  updateSummary();
+}
+
+function myBidSectors() {
+  return S.isPlanner() ? SECTORS : SECTORS.filter(s => s.id === S.getSession()?.sector);
+}
+
+function buildRound1() {
+  const container = document.getElementById('bid-cards-r1');
+  container.innerHTML = '';
+  const user = S.getSession();
+  
+  myBidSectors().forEach(s => {
+    const saved = Number(S.getBids()[user.id]?.r1?.[s.id] || 0);
+    const national = S.committed(1, s.id);
+    const pct = s.x_star > 0 ? Math.min(100, national / s.x_star * 100) : 0;
+    const col = covColor(pct);
+    
+    const card = document.createElement('div');
+    card.className = 'bid-card';
+    card.innerHTML = `
+      <div class="bid-card-header">
+        <div><span class="text-mono text-dim" style="margin-right: 8px;">${String(s.id).padStart(2, '0')}</span>${s.name}</div>
+        <span class="badge badge-dim">${s.unit}</span>
+      </div>
+      <div class="bid-card-body">
+        <div>
+          <div class="text-mono text-sm text-dim">Target X*</div>
+          <div style="font-size: 20px;">${fmt(s.x_star)}</div>
+        </div>
+        <div>
+          <div class="form-group" style="margin: 0;">
+            <div class="form-label">Commitment</div>
+            <input class="form-input" type="number" min="0" value="${saved || ''}" placeholder="0" id="bid-r1-${s.id}" oninput="updateCardLive(${s.id})">
+          </div>
+        </div>
+        <div>
+          <div class="cov-label"><span>National</span><span style="color: var(--success);">${fmt(national)}</span><span>/${fmt(s.x_star)}</span></div>
+          <div class="progress"><div class="progress-fill" style="width: ${pct.toFixed(1)}%; background: ${col};"></div></div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function updateCardLive(sid) {
+  const inp = document.getElementById(`bid-r1-${sid}`);
+  const val = parseFloat(inp?.value) || 0;
+  updateSummary();
+  updateCoverage();
+}
+
+function buildRound2() {
+  const inner = document.getElementById('round2-inner');
+  const user = S.getSession();
+  const residuals = SECTORS.filter(s => S.committed(1, s.id) < s.x_star);
+  
+  if (!residuals.length) {
+    inner.innerHTML = '<div class="card"><div class="card-body text-center">All targets covered by Phase 1</div></div>';
+    return;
+  }
+  
+  inner.innerHTML = `
+    <table class="table">
+      <thead><tr><th>Sector</th><th class="text-right">X*</th><th class="text-right">Phase 1</th><th class="text-right" style="color: var(--danger);">Residual</th><th></th></tr></thead>
+      <tbody>
+        ${residuals.map(s => {
+          const r1 = S.committed(1, s.id);
+          const res = s.x_star - r1;
+          const saved = Number(S.getBids()[user.id]?.r2?.[s.id] || 0);
+          return `<tr>
+            <td>${s.name}</td>
+            <td class="text-right">${fmt(s.x_star)}</td>
+            <td class="text-right" style="color: var(--success);">${fmt(r1)}</td>
+            <td class="text-right" style="color: var(--danger);">${fmt(res)}</td>
+            <td><input class="form-input" type="number" min="0" max="${res}" value="${saved || ''}" placeholder="0" id="bid-r2-${s.id}" style="width: 100px;" oninput="updateSummary();updateCoverage()"></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function updateCoverage() {
+  const list = document.getElementById('coverage-list');
+  list.innerHTML = SECTORS.slice(0, 10).map(s => {
+    let committed = S.committedAll(s.id);
+    const inp1 = document.getElementById(`bid-r1-${s.id}`);
+    if (inp1) committed += parseFloat(inp1.value) || 0;
+    const inp2 = document.getElementById(`bid-r2-${s.id}`);
+    if (inp2) committed += parseFloat(inp2.value) || 0;
+    const pct = s.x_star > 0 ? Math.min(100, committed / s.x_star * 100) : 0;
+    const col = covColor(pct);
+    return `
+      <div class="status-row">
+        <span class="label" title="${s.name}">${s.name.substring(0, 20)}</span>
+        <span style="color: ${col};">${pct.toFixed(0)}%</span>
+      </div>
+      <div class="progress" style="margin-bottom: 8px;"><div class="progress-fill" style="width: ${pct.toFixed(1)}%; background: ${col};"></div></div>
+    `;
+  }).join('');
+}
+
+function updateSummary() {
+  let count = 0;
+  myBidSectors().forEach(s => {
+    const i1 = document.getElementById(`bid-r1-${s.id}`);
+    const i2 = document.getElementById(`bid-r2-${s.id}`);
+    if ((i1 && parseFloat(i1.value) > 0) || (i2 && parseFloat(i2.value) > 0)) count++;
+  });
+  document.getElementById('sum-items').textContent = count;
+}
+
+function updateStatusBadges() {
+  const user = S.getSession();
+  if (!user) return;
+  
+  const r1 = S.hasR1(user.id);
+  const r2 = S.hasR2(user.id);
+  const e1 = document.getElementById('sum-r1-status');
+  const e2 = document.getElementById('sum-r2-status');
+  
+  e1.textContent = r1 ? 'Submitted' : 'Pending';
+  e1.className = r1 ? 'badge badge-green' : 'badge badge-dim';
+  e2.textContent = r2 ? 'Submitted' : (r1 ? 'Open' : 'Locked');
+  e2.className = r2 ? 'badge badge-green' : (r1 ? 'badge badge-gold' : 'badge badge-dim');
+}
+
+async function submitBid() {
+    if (!S.getPlan()) { toast('Plan not published', 'error'); return; }
+    
+    const user = S.getSession();
+    let commitments = {};
+    let count = 0;
+    
+    if (currentRound === 1) {
+        myBidSectors().forEach(s => {
+            const inp = document.getElementById(`bid-r1-${s.id}`);
+            const val = parseFloat(inp?.value) || 0;
+            if (val > 0) { 
+                commitments[s.name] = val;
+                count++; 
+                S.saveBid(user.id, 1, s.id, val);
+            }
+        });
+        
+        if (!count) { toast('Enter at least one commitment', 'error'); return; }
+        
+        const result = await api.submitCommitment(user.id, 1, commitments);
+        
+        if (result) {
+            toast(`Phase 1 submitted to backend (${count} sectors)`);
+            document.getElementById('tab-r2').classList.remove('locked');
+            document.getElementById('rnum-1').style.background = 'var(--success)';
+            document.getElementById('tab-r1').classList.add('done');
+            buildRound1();
+        } else {
+            toast(`Phase 1 saved locally (${count} sectors)`);
+        }
+    } else {
+        SECTORS.forEach(s => {
+            const inp = document.getElementById(`bid-r2-${s.id}`);
+            const val = parseFloat(inp?.value) || 0;
+            if (val > 0) { 
+                commitments[s.name] = val;
+                count++; 
+                S.saveBid(user.id, 2, s.id, val);
+            }
+        });
+        
+        const result = await api.submitCommitment(user.id, 2, commitments);
+        
+        if (result) {
+            toast(`Phase 2 submitted to backend (${count} sectors)`);
+            document.getElementById('rnum-2').style.background = 'var(--success)';
+            document.getElementById('tab-r2').classList.add('done');
+        } else {
+            toast(`Phase 2 saved locally (${count} sectors)`);
+        }
+    }
+    
+    renderPlanTable();
+    updateCoverage();
+    updateSummary();
+    updateStatusBadges();
+}
+
+function renderPlannerBidView() {
+  const factories = FACTORIES.filter(f => f.id !== 'PLAN');
+  
+  document.getElementById('p-r1-count').textContent = factories.filter(f => S.hasR1(f.id)).length;
+  document.getElementById('p-r2-count').textContent = factories.filter(f => S.hasR2(f.id)).length;
+  document.getElementById('p-covered').textContent = SECTORS.filter(s => S.committedAll(s.id) >= s.x_star).length;
+  
+  document.getElementById('planner-bid-grid').innerHTML = factories.map(f => {
+    const bids = S.getBids()[f.id] || {};
+    const r1t = Object.values(bids.r1 || {}).reduce((a, b) => a + Number(b), 0);
+    const r2t = Object.values(bids.r2 || {}).reduce((a, b) => a + Number(b), 0);
+    const r1s = Object.keys(bids.r1 || {}).filter(k => Number(bids.r1[k]) > 0).length;
+    
+    return `<div class="card">
+      <div class="card-header" style="display: flex; justify-content: space-between;">
+        ${f.name}
+        <span>${S.hasR1(f.id) ? '<span class="badge badge-green">P1</span>' : ''} ${S.hasR2(f.id) ? '<span class="badge badge-green">P2</span>' : ''}</span>
+      </div>
+      ${S.hasR1(f.id) ? `
+      <div class="card-body">
+        <div class="status-row"><span class="label">Phase 1 sectors</span><span>${r1s}</span></div>
+        <div class="status-row"><span class="label">Phase 1 total</span><span>${fmt(r1t)}</span></div>
+        <div class="status-row"><span class="label">Phase 2 total</span><span>${fmt(r2t)}</span></div>
+      </div>` : '<div class="card-body text-dim">No commitments</div>'}
+    </div>`;
+  }).join('');
+}
+
+function resetAll() {
+  S.resetAll();
+  closeModal('reset-modal');
+  toast('All data reset');
+  renderEntryPage();
+}
+
+// ═══════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════
+(function boot() {
+    // Check if backend is available
+    fetch(`${API_BASE}/plan/status`)
+        .then(response => {
+            if (response.ok) {
+                console.log('✅ Connected to GOSPLAN backend');
+            }
+        })
+        .catch(err => {
+            console.log('⚠️ Backend not available, using local storage');
+        });
+    
+    const user = S.getSession();
+    if (!user) {
+        goTo('login');
+    } else if (user.role === 'planner') {
+        goTo('plan');
+    } else {
+        goTo('entry');
+        // Check for allocations after a delay
+        setTimeout(viewAllocations, 1000);
+    }
+})();
+</script>
+</body>
+</html>
